@@ -53,6 +53,16 @@
   notice.textContent = 'Sign in with the administrator account assigned to this site. Use the password reset link if you need to choose a password.';
 
   let adminSession = null;
+  const issuePanel = document.querySelector('#issue');
+  const reportLink = document.querySelector('a[href="#issue"]');
+
+  function setAdminSession(session) {
+    adminSession = session;
+    const signedIn = Boolean(session);
+    issuePanel.hidden = signedIn;
+    reportLink.hidden = signedIn;
+    issuePanel.parentElement.classList.toggle('admin-board', signedIn);
+  }
   reports = [];
   render();
   updateStats();
@@ -167,7 +177,7 @@
     } else {
       const { data } = await client.auth.getSession();
       if (await verifyAdmin(data.session)) {
-        adminSession = data.session;
+        setAdminSession(data.session);
         passwordResetForm.reset();
         passwordResetForm.hidden = true;
         adminForm.hidden = false;
@@ -200,7 +210,7 @@
       loginMessage.textContent = 'This account is not on the administrator list.';
       loginMessage.classList.add('show');
     } else {
-      adminSession = data.session;
+      setAdminSession(data.session);
       adminForm.reset();
       adminDialog.close();
       await loadReports();
@@ -213,6 +223,7 @@
   document.querySelector('#report-form').addEventListener('submit', async event => {
     event.preventDefault();
     event.stopImmediatePropagation();
+    if (adminSession) return;
     const formElement = event.currentTarget;
     if (!formElement.reportValidity()) return;
     const form = new FormData(formElement);
@@ -274,13 +285,13 @@
 
   document.querySelector('#admin-logout').addEventListener('click', async () => {
     await client.auth.signOut();
-    adminSession = null;
+    setAdminSession(null);
     panel.classList.remove('visible');
     await loadReports();
   });
 
   const { data: sessionData } = await client.auth.getSession();
-  if (sessionData.session && await verifyAdmin(sessionData.session)) adminSession = sessionData.session;
+  if (sessionData.session && await verifyAdmin(sessionData.session)) setAdminSession(sessionData.session);
   else if (sessionData.session) await client.auth.signOut();
   await loadReports();
 })();
