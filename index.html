@@ -24,7 +24,7 @@
 <body>
   <header><div class="shell nav">
     <a class="brand" href="#top" aria-label="Park Care home"><span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 4c-8 0-14 3-14 10a6 6 0 0 0 6 6c7 0 8-8 8-16Z"/><path d="M4 21c3-5 6-8 12-12"/></svg></span>Park Care</a>
-    <nav class="nav-links"><a href="#reports">Community reports</a><a href="#how">How it works</a><div class="nav-actions"><button class="admin-link" type="button" id="open-admin">Admin login</button><button class="nav-cta" onclick="document.querySelector('#issue').scrollIntoView({behavior:'smooth'})">Report an issue</button></div></nav>
+    <nav class="nav-links"><a href="#reports">Community reports</a><a href="#how">How it works</a><div class="nav-actions"><button class="admin-link" type="button" id="open-admin">Admin login</button><button class="admin-link" type="button" id="header-admin-logout" hidden>Sign out</button><button class="nav-cta" onclick="document.querySelector('#issue').scrollIntoView({behavior:'smooth'})">Report an issue</button></div></nav>
   </div></header>
   <main id="top" class="shell">
     <section class="hero">
@@ -75,6 +75,6 @@
     render();
   </script>
   <script src="supabase-config.js"></script>
-  <script src="app.js?v=admin-report-visibility"></script>
+  <script src="app.js?v=admin-sign-out"></script>
 </body>
 </html>

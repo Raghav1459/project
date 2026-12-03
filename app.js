@@ -53,12 +53,17 @@
   notice.textContent = 'Sign in with the administrator account assigned to this site. Use the password reset link if you need to choose a password.';
 
   let adminSession = null;
+  const adminLogin = document.querySelector('#open-admin');
+  const headerSignOut = document.querySelector('#header-admin-logout');
+  const signOutButtons = [headerSignOut, document.querySelector('#admin-logout')];
   const issuePanel = document.querySelector('#issue');
   const reportLink = document.querySelector('a[href="#issue"]');
 
   function setAdminSession(session) {
     adminSession = session;
     const signedIn = Boolean(session);
+    adminLogin.hidden = signedIn;
+    headerSignOut.hidden = !signedIn;
     issuePanel.hidden = signedIn;
     reportLink.hidden = signedIn;
     issuePanel.parentElement.classList.toggle('admin-board', signedIn);
@@ -283,12 +288,25 @@
     }
   });
 
-  document.querySelector('#admin-logout').addEventListener('click', async () => {
-    await client.auth.signOut();
-    setAdminSession(null);
-    panel.classList.remove('visible');
-    await loadReports();
-  });
+  async function signOutAdmin() {
+    signOutButtons.forEach(button => { button.disabled = true; });
+    try {
+      const { error } = await client.auth.signOut({ scope: 'local' });
+      if (error) {
+        window.alert('Could not sign out. Please try again.');
+        return;
+      }
+      setAdminSession(null);
+      panel.classList.remove('visible');
+      document.querySelector('#admin-list').replaceChildren();
+      document.querySelector('#admin-email-label').textContent = '';
+      adminLogin.focus();
+      await loadReports();
+    } finally {
+      signOutButtons.forEach(button => { button.disabled = false; });
+    }
+  }
+  signOutButtons.forEach(button => button.addEventListener('click', signOutAdmin));
 
   const { data: sessionData } = await client.auth.getSession();
   if (sessionData.session && await verifyAdmin(sessionData.session)) setAdminSession(sessionData.session);
