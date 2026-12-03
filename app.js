@@ -187,10 +187,10 @@
     event.preventDefault();
     event.stopImmediatePropagation();
     loginMessage.classList.remove('show');
-    const button = event.currentTarget.querySelector('button[type="submit"]');
+    const button = adminForm.querySelector('button[type="submit"]');
     button.disabled = true;
     button.textContent = 'Signing in…';
-    const form = new FormData(event.currentTarget);
+    const form = new FormData(adminForm);
     const { data, error } = await client.auth.signInWithPassword({ email: form.get('admin-email'), password: form.get('admin-password') });
     if (error) {
       loginMessage.textContent = 'Sign-in failed. Check the email and password, then try again.';
@@ -201,8 +201,8 @@
       loginMessage.classList.add('show');
     } else {
       adminSession = data.session;
-      event.currentTarget.reset();
-      document.querySelector('#admin-dialog').close();
+      adminForm.reset();
+      adminDialog.close();
       await loadReports();
       panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
