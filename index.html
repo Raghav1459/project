@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f5f7ef">
   <meta name="description" content="A simple, transparent way to report and follow maintenance issues in public parks and gardens.">
-  <title>Parkside — Public Park Care</title>
+  <title>Park Care</title>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
     :root{--ink:#20372c;--muted:#718078;--green:#2d6848;--green-dark:#1e5137;--mint:#e8f1e8;--cream:#f7f8f2;--line:#e7ebe3;--white:#fff;--orange:#b66b30;--shadow:0 18px 60px rgba(34,59,43,.08)}
@@ -23,7 +23,7 @@
 </head>
 <body>
   <header><div class="shell nav">
-    <a class="brand" href="#top" aria-label="Parkside home"><span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 4c-8 0-14 3-14 10a6 6 0 0 0 6 6c7 0 8-8 8-16Z"/><path d="M4 21c3-5 6-8 12-12"/></svg></span>parkside</a>
+    <a class="brand" href="#top" aria-label="Park Care home"><span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 4c-8 0-14 3-14 10a6 6 0 0 0 6 6c7 0 8-8 8-16Z"/><path d="M4 21c3-5 6-8 12-12"/></svg></span>Park Care</a>
     <nav class="nav-links"><a href="#reports">Community reports</a><a href="#how">How it works</a><div class="nav-actions"><button class="admin-link" type="button" id="open-admin">Admin login</button><button class="nav-cta" onclick="document.querySelector('#issue').scrollIntoView({behavior:'smooth'})">Report an issue</button></div></nav>
   </div></header>
   <main id="top" class="shell">
@@ -53,7 +53,7 @@
     </section>
     <section id="admin-panel" class="admin-panel" aria-label="Administrator complaint management"><div class="panel-head"><div><h3>All community complaints</h3><span class="count" id="admin-count">Admin view</span></div><div class="admin-tools"><span class="count" id="admin-email-label"></span><button type="button" id="admin-logout">Sign out</button></div></div><div id="admin-list"></div></section>
   </main>
-  <footer id="how"><div class="shell foot"><span><strong>parkside</strong> &nbsp; Small actions make greener places.</span><span>Notice it · Report it · Care for it together</span></div></footer>
+  <footer id="how"><div class="shell foot"><span><strong>Park Care</strong> &nbsp; Small actions make greener places.</span><span>Notice it · Report it · Care for it together</span></div></footer>
   <dialog id="admin-dialog" aria-labelledby="admin-title"><div class="login-head"><div><h2 id="admin-title">Administrator sign in</h2><p>Access for park maintenance staff.</p></div><button type="button" class="close-dialog" id="close-admin" aria-label="Close sign in">×</button></div><form class="login-body" id="admin-form"><p class="login-notice">Admin authentication hasn’t been connected yet. This static site can’t securely verify accounts. Connect a server-side sign-in service before using these fields.</p><div class="field"><label for="admin-email">Work email</label><input id="admin-email" name="admin-email" type="email" autocomplete="username" placeholder="staff@example.gov" required></div><div class="field"><label for="admin-password">Password</label><input id="admin-password" name="admin-password" type="password" autocomplete="current-password" placeholder="Enter your password" required></div><button class="submit" type="submit">Sign in</button><button class="admin-link" id="request-password-reset" type="button">Forgot password? Send a reset link</button><p class="login-message" id="login-message" role="status"></p></form><form class="login-body" id="set-new-password-form" hidden><p class="login-notice">Choose a new password for your administrator account.</p><div class="field"><label for="new-admin-password">New password</label><input id="new-admin-password" type="password" autocomplete="new-password" minlength="8" required></div><div class="field"><label for="confirm-admin-password">Confirm new password</label><input id="confirm-admin-password" type="password" autocomplete="new-password" minlength="8" required></div><button class="submit" type="submit">Save new password</button><p class="login-message" id="password-reset-message" role="status"></p></form></dialog>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <script>
